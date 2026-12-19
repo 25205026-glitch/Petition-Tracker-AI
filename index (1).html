@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetitionFlow — Every Petition Matters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #142b45;
+      --navy-2: #1b314c;
+      --ink: #263238;
+      --muted: #546067;
+      --line: #d7e4ec;
+      --line-2: #bbc8d0;
+      --bg: #f7f9fb;
+      --pill: #eaf1f8;
+      --green: #16845b;
+      --green-d: #12724f;
+      --green-bg: #e6f4ee;
+      --amber: #8c5800;
+      --amber-bg: #fff4e0;
+      --red: #ba1a1a;
+      --red-bg: #ffedea;
+      --blue: #1b4d89;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .msym {
+      font-family: 'Material Symbols Outlined';
+      font-weight: 400;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      vertical-align: middle;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--bg); }
+    .section-bordered { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .h2 {
+      font-size: 36px; line-height: 44px; font-weight: 700;
+      letter-spacing: -0.5px; color: var(--navy); text-align: center;
+    }
+    .sub {
+      font-size: 18px; line-height: 28px; color: var(--muted);
+      text-align: center; max-width: 672px; margin: 8px auto 0;
+    }
+    .section-head { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 32px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 8px; font-size: 15px; font-weight: 600;
+      line-height: 20px; border: 1px solid transparent; cursor: pointer;
+      transition: background-color .2s, transform .1s, opacity .2s;
+      font-family: inherit; white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover { background: var(--navy-2); }
+    .btn-green { background: var(--green); color: var(--white); }
+    .btn-green:hover { background: var(--green-d); }
+    .btn-outline { background: var(--white); color: var(--navy); border-color: var(--line-2); }
+    .btn-outline:hover { background: var(--bg); }
+    .btn[disabled] { opacity: .6; cursor: not-allowed; }
+    .btn .msym { font-size: 18px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 10px; border-radius: 9999px; font-size: 12px;
+      font-weight: 500; letter-spacing: .2px; white-space: nowrap;
+    }
+    .pill-navy { background: var(--pill); color: var(--navy); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-blue { background: var(--pill); color: var(--blue); }
+    .pill-green { background: var(--green-bg); color: var(--green-d); }
+    .pill-red { background: var(--red-bg); color: var(--red); }
+
+    .card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 12px; box-shadow: 0 1px 1px #0000000d;
+    }
+    .label-sm { font-size: 12px; font-weight: 500; letter-spacing: .2px; color: var(--muted); }
+    .num { font-size: 20px; font-weight: 600; letter-spacing: -0.1px; }
+
+    /* ---------- HEADER ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--white); border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 8px; background: var(--navy);
+      display: grid; place-items: center; color: var(--white);
+    }
+    .brand-mark .msym { font-size: 18px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-text strong { font-size: 16px; font-weight: 700; color: var(--navy); }
+    .brand-text span { font-size: 12px; color: var(--muted); }
+    .primary-nav { display: flex; gap: 28px; align-items: center; }
+    .primary-nav a { font-size: 15px; font-weight: 500; color: var(--ink); }
+    .primary-nav a:hover { color: var(--navy); }
+    .header-cta { display: inline-flex; }
+
+    /* ---------- HERO ---------- */
+    .hero { padding: 80px 0; background: var(--white); border-bottom: 1px solid var(--line); }
+    .hero-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px; align-items: center;
+    }
+    .hero-copy { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      background: var(--pill); padding: 4px 12px; border-radius: 9999px;
+      font-size: 12px; font-weight: 500; letter-spacing: .2px; color: var(--navy);
+    }
+    .eyebrow .msym { font-size: 14px; }
+    .hero h1 {
+      font-size: 48px; line-height: 56px; font-weight: 700;
+      letter-spacing: -0.75px; color: var(--navy);
+    }
+    .hero-lead { font-size: 18px; line-height: 28px; color: var(--ink); }
+    .hero-note { font-size: 16px; line-height: 24px; color: var(--muted); }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 4px; }
+
+    .hero-visual {
+      grid-column: 7 / span 6; background: var(--bg); border: 1px solid var(--line);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+    }
+    .mock-bar {
+      background: var(--navy); color: var(--white); display: flex;
+      align-items: center; justify-content: space-between; padding: 10px 16px;
+    }
+    .mock-bar-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .1px; }
+    .mock-bar-title .msym { font-size: 16px; }
+    .mock-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .kpi {
+      background: var(--white); border: 1px solid var(--line); border-radius: 8px;
+      padding: 13px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .mini-table { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .mini-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 16px 11px; border-bottom: 1px solid var(--line);
+    }
+    .mini-head strong { font-size: 13px; font-weight: 600; color: var(--navy); letter-spacing: .1px; }
+    .mini-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 16px; gap: 12px; border-bottom: 1px solid var(--line);
+    }
+    .mini-row:last-child { border-bottom: none; }
+    .mini-row .id { font-size: 12px; font-weight: 500; color: var(--navy); letter-spacing: .2px; }
+    .mini-row .title { font-size: 14px; color: var(--ink); }
+
+    /* ---------- HIGHLIGHTS ---------- */
+    .highlights-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start;
+    }
+    .hl-left { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
+    .hl-left h2 { font-size: 36px; line-height: 44px; font-weight: 700; letter-spacing: -0.5px; color: var(--navy); }
+    .hl-left p { font-size: 16px; line-height: 24px; color: var(--muted); margin-top: 8px; }
+    .hl-list { display: flex; flex-direction: column; gap: 16px; }
+    .hl-item { display: flex; align-items: center; gap: 16px; }
+    .hl-icon {
+      width: 32px; height: 32px; border-radius: 8px; background: var(--green-bg);
+      display: grid; place-items: center; flex-shrink: 0; color: var(--green-d);
+    }
+    .hl-icon .msym { font-size: 18px; }
+    .hl-item span.txt { font-size: 16px; line-height: 24px; color: var(--ink); }
+    .hl-right { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 16px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .stat-card { padding: 25px; display: flex; flex-direction: column; gap: 8px; }
+    .stat-top { display: flex; justify-content: space-between; align-items: center; }
+    .stat-ico {
+      width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center;
+    }
+    .stat-ico .msym { font-size: 22px; }
+    .stat-value { font-size: 36px; line-height: 44px; font-weight: 700; letter-spacing: -0.5px; }
+    .stat-label { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); }
+    .stat-note { font-size: 14px; line-height: 20px; color: var(--muted); }
+
+    /* ---------- FORM (Petition Registration) ---------- */
+    .form-wrap { max-width: 1024px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+    .form-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      padding: 33px; display: flex; flex-direction: column; gap: 24px;
+      box-shadow: 0 1px 1px #0000000d;
+    }
+    .form-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      border-bottom: 1px solid var(--line); padding-bottom: 17px;
+    }
+    .form-head-title { display: flex; align-items: center; gap: 8px; }
+    .form-head-title .msym { font-size: 24px; color: var(--navy); }
+    .form-head-title h3 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--navy); }
+
+    form.petition-form {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .1px; color: var(--ink); }
+    .field input {
+      width: 100%; background: var(--white); border: 1px solid var(--line-2);
+      border-radius: 8px; padding: 13px 17px; font-size: 16px; font-family: inherit;
+      color: var(--ink); outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .field input::placeholder { color: var(--muted); }
+    .field input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px #142b4520; }
+    .field input.invalid { border-color: var(--red); }
+    .field-full { grid-column: 1 / span 2; }
+    .form-foot {
+      grid-column: 1 / span 2; display: flex; justify-content: space-between; align-items: center;
+      gap: 24px; padding-top: 8px; flex-wrap: wrap;
+    }
+    .form-foot p { font-size: 14px; line-height: 20px; color: var(--muted); max-width: 640px; }
+    .form-status { grid-column: 1 / span 2; font-size: 14px; line-height: 20px; min-height: 20px; }
+    .form-status.ok { color: var(--green-d); }
+    .form-status.err { color: var(--red); }
+
+    /* ---------- TRACKING ---------- */
+    .track-search { display: flex; justify-content: center; margin-bottom: 32px; }
+    .search-bar { display: flex; gap: 8px; width: 100%; max-width: 672px; }
+    .search-input { position: relative; flex: 1; min-width: 0; }
+    .search-input .msym {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); font-size: 20px;
+    }
+    .search-input input {
+      width: 100%; background: var(--white); border: 1px solid var(--line-2);
+      border-radius: 8px; padding: 13px 17px 13px 41px; font-size: 16px; font-family: inherit;
+      color: var(--ink); outline: none;
+    }
+    .search-input input:focus { border-color: var(--navy); }
+    .track-card { padding: 33px; display: flex; flex-direction: column; gap: 24px; }
+    .track-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 17px;
+    }
+    .track-head-id { display: flex; flex-direction: column; gap: 4px; }
+    .track-head-id-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .track-head-id-row h4 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.1px; color: var(--navy); }
+    .track-head-id p { font-size: 16px; line-height: 24px; color: var(--ink); }
+    .sample-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .sample-row span { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .2px; margin-right: 4px; }
+    .sample-btn {
+      font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: .2px;
+      padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--pill); color: var(--navy); cursor: pointer;
+    }
+    .sample-btn.alt { background: var(--bg); color: var(--muted); padding: 5px 11px; }
+    .timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    .tl-item {
+      border: 1px solid var(--line); border-radius: 12px; padding: 17px;
+      display: flex; flex-direction: column; gap: 8px; background: var(--bg);
+    }
+    .tl-item.done { background: var(--green-bg); }
+    .tl-item.current { background: var(--pill); border-color: var(--navy); padding-bottom: 37px; }
+    .tl-dot {
+      width: 32px; height: 32px; border-radius: 9999px; display: grid; place-items: center; color: var(--white);
+      background: var(--line);
+    }
+    .tl-dot.done { background: var(--green); }
+    .tl-dot.current { background: var(--navy); }
+    .tl-dot .msym { font-size: 16px; }
+    .tl-item h5 { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .1px; color: var(--navy); }
+    .tl-item.future h5 { color: var(--muted); }
+    .tl-item p { font-size: 14px; line-height: 20px; color: var(--ink); }
+    .tl-item.future p { color: var(--muted); }
+    .tl-item time { font-size: 12px; font-weight: 500; letter-spacing: .2px; color: var(--muted); }
+    .remark {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+      padding: 17px; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .remark .msym { font-size: 22px; color: var(--navy); }
+    .remark strong { display: block; font-size: 13px; color: var(--navy); font-weight: 600; letter-spacing: .1px; margin-bottom: 2px; }
+    .remark p { font-size: 14px; line-height: 20px; color: var(--ink); }
+
+    /* ---------- FEATURES ---------- */
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
+    }
+    .feature {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+      padding: 25px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .feature-ico {
+      width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center;
+    }
+    .feature-ico .msym { font-size: 22px; color: var(--navy); }
+    .feature h3 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--navy); }
+    .feature p { font-size: 14px; line-height: 20px; color: var(--muted); margin-top: 4px; }
+
+    /* ---------- ADMIN DASHBOARD ---------- */
+    .dash-frame {
+      display: grid; grid-template-columns: 300px minmax(0, 1fr);
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+    }
+    .dash-side {
+      background: var(--navy); color: var(--white); padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    }
+    .dash-brand { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; line-height: 26px; }
+    .dash-brand .msym { font-size: 24px; }
+    .dash-nav { display: flex; flex-direction: column; gap: 4px; }
+    .dash-nav a {
+      display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px;
+      font-size: 14px; line-height: 20px; color: var(--white); opacity: .9;
+    }
+    .dash-nav a.active { background: var(--navy-2); opacity: 1; font-size: 13px; font-weight: 600; letter-spacing: .1px; }
+    .dash-nav a .msym { font-size: 16px; }
+    .dash-side-foot {
+      border-top: 1px solid var(--navy-2); padding-top: 22px;
+      font-size: 12px; font-weight: 500; letter-spacing: .2px; opacity: .8;
+    }
+    .dash-main { background: var(--bg); min-width: 0; }
+    .dash-topbar {
+      background: var(--white); border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding: 16px 24px;
+    }
+    .dash-topbar h4 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--navy); }
+    .dash-body { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+    .dash-stats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .dash-stat {
+      background: var(--white); border: 1px solid var(--line); border-radius: 8px;
+      padding: 13px; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+    }
+    .dash-stat.alert { background: var(--red-bg); }
+    .dash-stat .label-sm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dash-stat .num { font-size: 20px; line-height: 28px; }
+    .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .chart-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 17px; display: flex; flex-direction: column; gap: 16px; }
+    .chart-card h5 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--navy); }
+    .bar-list { display: flex; flex-direction: column; gap: 8px; }
+    .bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; color: var(--ink); }
+    .bar-meta b { font-size: 12px; font-weight: 500; color: var(--navy); letter-spacing: .2px; }
+    .bar-track { height: 10px; background: var(--pill); border-radius: 9999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 9999px; background: var(--navy); }
+    .oldest-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .oldest-card h5 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--navy); padding: 16px 16px 12px; }
+    .table-wrap { overflow-x: auto; }
+    table.petition-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.petition-table th {
+      text-align: left; font-size: 12px; font-weight: 500; letter-spacing: .2px;
+      color: var(--muted); background: var(--bg); padding: 14px 16px; border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line); white-space: nowrap;
+    }
+    table.petition-table td {
+      padding: 14px 16px; border-bottom: 1px solid var(--line); color: var(--ink); vertical-align: middle;
+    }
+    table.petition-table tr:last-child td { border-bottom: none; }
+    table.petition-table td.id { color: var(--navy); font-weight: 500; font-size: 12px; letter-spacing: .2px; white-space: nowrap; }
+    table.petition-table td small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+    /* ---------- HOW IT WORKS ---------- */
+    .steps { display: flex; gap: 16px; align-items: stretch; }
+    .step {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+      padding: 25px; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px;
+    }
+    .step-top { display: flex; justify-content: space-between; align-items: center; }
+    .step-no { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .1px; color: var(--green-d); }
+    .step-top .msym { font-size: 24px; color: var(--navy); }
+    .step h3 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--navy); margin-top: 8px; }
+    .step p { font-size: 14px; line-height: 20px; color: var(--muted); }
+
+    /* ---------- USER ROLES ---------- */
+    .roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .role {
+      background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+      padding: 25px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 1px #0000000d;
+    }
+    .role-head { display: flex; align-items: center; gap: 8px; }
+    .role-ico { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0; }
+    .role-ico .msym { font-size: 22px; color: var(--navy); }
+    .role h3 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--navy); }
+    .role ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .role li { font-size: 14px; line-height: 20px; color: var(--muted); position: relative; padding-left: 14px; }
+    .role li::before { content: '•'; position: absolute; left: 0; color: var(--navy); }
+
+    /* ---------- AUDIT ---------- */
+    .audit-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center;
+    }
+    .audit-copy { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
+    .audit-copy h2 { font-size: 36px; line-height: 44px; font-weight: 700; letter-spacing: -0.5px; color: var(--navy); }
+    .audit-copy > p { font-size: 16px; line-height: 24px; color: var(--muted); margin-top: 8px; }
+    .audit-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .audit-list div { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--ink); }
+    .audit-list .msym { font-size: 22px; color: var(--green-d); }
+    .audit-cta { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--navy); }
+    .audit-card {
+      grid-column: 7 / span 6; background: var(--bg); border: 1px solid var(--line);
+      border-radius: 16px; padding: 25px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .audit-card-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--line); padding-bottom: 9px;
+    }
+    .audit-card-head h4 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--navy); }
+    .audit-entry { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 13px; display: flex; flex-direction: column; gap: 4px; }
+    .audit-entry-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .audit-entry-top b { font-size: 12px; font-weight: 500; color: var(--navy); letter-spacing: .2px; }
+    .audit-entry-top span { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .2px; }
+    .audit-entry p { font-size: 14px; line-height: 20px; color: var(--muted); }
+
+    /* ---------- BENEFITS ---------- */
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .benefit {
+      background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+      padding: 25px; display: flex; align-items: center; gap: 16px; min-height: 98px;
+    }
+    .benefit .msym { font-size: 24px; color: var(--green-d); flex-shrink: 0; }
+    .benefit p { font-size: 16px; line-height: 24px; color: var(--ink); }
+
+    /* ---------- FAQ ---------- */
+    .faq { max-width: 848px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .faq details {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    }
+    .faq summary {
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 24px; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--navy); gap: 16px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary .msym { font-size: 24px; transition: transform .2s; color: var(--navy); }
+    .faq details[open] summary .msym { transform: rotate(180deg); }
+    .faq .answer { padding: 0 24px 16px; font-size: 16px; line-height: 24px; color: var(--muted); }
+
+    /* ---------- FINAL CTA ---------- */
+    .cta { background: var(--navy); padding: 80px 0; text-align: center; }
+    .cta h2 { font-size: 36px; line-height: 44px; font-weight: 700; letter-spacing: -0.5px; color: var(--white); }
+    .cta p.lead { font-size: 18px; line-height: 28px; color: var(--white); opacity: .9; max-width: 672px; margin: 24px auto 0; }
+    .cta-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+    .cta .btn-white { background: var(--white); color: var(--navy); }
+    .cta .btn-white:hover { background: var(--bg); }
+    .cta .small { font-size: 14px; line-height: 20px; color: var(--white); opacity: .8; margin-top: 24px; }
+
+    /* ---------- FOOTER ---------- */
+    .site-footer { background: var(--bg); border-top: 1px solid var(--line); padding: 48px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 32px; }
+    .footer-brand p { font-size: 14px; line-height: 20px; color: var(--muted); margin-top: 8px; }
+    .footer-brand p + p { margin-top: 8px; }
+    .footer-col h6 { font-size: 13px; font-weight: 600; letter-spacing: .1px; color: var(--navy); margin-bottom: 12px; }
+    .footer-col ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+    .footer-col.single ul { grid-template-columns: 1fr; }
+    .footer-col a { font-size: 14px; color: var(--muted); }
+    .footer-col a:hover { color: var(--navy); }
+    .footer-bottom {
+      margin-top: 40px; border-top: 1px solid var(--line); padding: 17px 0;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 13px; color: var(--muted);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1100px) {
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dash-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .steps { flex-wrap: wrap; }
+      .step { flex: 1 1 calc(33.33% - 16px); }
+    }
+
+    @media (max-width: 900px) {
+      .primary-nav { display: none; }
+      .hero { padding: 56px 0; }
+      .hero-grid, .highlights-grid, .audit-grid { grid-template-columns: 1fr; }
+      .hero-copy, .hero-visual, .hl-left, .hl-right, .audit-copy, .audit-card { grid-column: auto; }
+      .hero h1 { font-size: 40px; line-height: 48px; }
+      .h2, .hl-left h2, .audit-copy h2, .cta h2 { font-size: 30px; line-height: 38px; }
+      .charts-row { grid-template-columns: 1fr; }
+      .dash-frame { grid-template-columns: 1fr; }
+      .dash-side { gap: 16px; }
+      .dash-nav { flex-direction: row; flex-wrap: wrap; }
+      .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+      .section { padding: 56px 0; }
+    }
+
+    @media (max-width: 720px) {
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps .step { flex: 1 1 100%; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .dash-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roles, .feature-grid, .benefit-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 22px; }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 0 16px; }
+      .hero h1 { font-size: 32px; line-height: 40px; }
+      .hero-ctas .btn, .cta-btns .btn { width: 100%; }
+      form.petition-form { grid-template-columns: 1fr; }
+      .field-full, .form-foot, .form-status { grid-column: auto; }
+      .form-foot .btn { width: 100%; }
+      .search-bar { flex-direction: column; }
+      .search-bar .btn { width: 100%; }
+      .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline { grid-template-columns: 1fr; }
+      .audit-list { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-col ul { grid-template-columns: 1fr; }
+      .header-cta .btn { padding: 8px 12px; font-size: 13px; }
+      .brand-text span { display: none; }
+    }
+
+    .skip-link {
+      position: absolute; left: -999px; top: 0; background: var(--navy); color: var(--white); padding: 8px 12px; z-index: 100;
+    }
+    .skip-link:focus { left: 16px; top: 16px; }
+    :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- 0. HEADER / TOP NAVIGATION -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="PetitionFlow home">
+        <span class="brand-mark"><span class="msym">task_alt</span></span>
+        <span class="brand-text">
+          <strong>PetitionFlow</strong>
+          <span>Digital Petition Management</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#track">Track Petition</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <a href="#dashboard" class="btn btn-navy">
+          <span class="msym">login</span> Admin Login
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="msym">verified_user</span> Digital Public Administration Platform</span>
+          <h1 id="hero-title">Every Petition Matters.<br />Every Update Counts.</h1>
+          <p class="hero-lead">Transform traditional petition management into a smarter digital experience. Register petitions, upload documents, assign responsible officials, and track every update from one centralized platform.</p>
+          <p class="hero-note">From petition registration to final resolution – manage every request with transparency, accountability, and ease.</p>
+          <div class="hero-ctas">
+            <a href="#dashboard" class="btn btn-navy"><span class="msym">dashboard</span> Access Dashboard</a>
+            <a href="#track" class="btn btn-outline"><span class="msym">search</span> Track Your Petition</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Preview of the administration dashboard">
+          <div class="mock-bar">
+            <div class="mock-bar-title"><span class="msym">desktop_windows</span> PetitionFlow — Sub-Collector Console</div>
+            <span class="pill pill-green">Demo Preview</span>
+          </div>
+          <div class="mock-body">
+            <div class="kpi-row">
+              <div class="kpi"><span class="label-sm">Registered</span><span class="num" style="color:var(--navy)">500+</span></div>
+              <div class="kpi"><span class="label-sm">Pending</span><span class="num" style="color:var(--amber)">120+</span></div>
+              <div class="kpi"><span class="label-sm">Disposed</span><span class="num" style="color:var(--green-d)">280+</span></div>
+              <div class="kpi"><span class="label-sm">Overdue</span><span class="num" style="color:var(--red)">95+</span></div>
+            </div>
+            <div class="mini-table">
+              <div class="mini-head"><strong>Recent Petitions</strong><span class="label-sm">Live Status</span></div>
+              <div class="mini-row">
+                <div><div class="id">PDM/2026/000123</div><div class="title">Drinking Water Pipeline — Keelur</div></div>
+                <span class="pill pill-amber">Under Enquiry</span>
+              </div>
+              <div class="mini-row">
+                <div><div class="id">PDM/2026/000119</div><div class="title">Patta Sub-Division — Alathur</div></div>
+                <span class="pill pill-blue">Allocated</span>
+              </div>
+              <div class="mini-row">
+                <div><div class="id">PDM/2026/000104</div><div class="title">Streetlight Maintenance — Melur</div></div>
+                <span class="pill pill-green">Disposed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ACHIEVEMENT / PLATFORM HIGHLIGHTS -->
+    <section class="section section-alt" aria-labelledby="hl-title">
+      <div class="container highlights-grid">
+        <div class="hl-left">
+          <div>
+            <h2 id="hl-title">Better Administration.<br />Greater Transparency.</h2>
+            <p>Every petition recorded. Every responsibility tracked. Every update accounted for.</p>
+          </div>
+          <ul class="hl-list">
+            <li class="hl-item"><span class="hl-icon"><span class="msym">check</span></span><span class="txt">Centralized digital petition registration and storage.</span></li>
+            <li class="hl-item"><span class="hl-icon"><span class="msym">check</span></span><span class="txt">Unique tracking number generated for every petition.</span></li>
+            <li class="hl-item"><span class="hl-icon"><span class="msym">check</span></span><span class="txt">Organized allocation to responsible government officials.</span></li>
+            <li class="hl-item"><span class="hl-icon"><span class="msym">check</span></span><span class="txt">Complete petition history with timestamps and remarks.</span></li>
+            <li class="hl-item"><span class="hl-icon"><span class="msym">check</span></span><span class="txt">Automatic identification of overdue petitions.</span></li>
+            <li class="hl-item"><span class="hl-icon"><span class="msym">check</span></span><span class="txt">Centralized monitoring for the Sub-Collector.</span></li>
+          </ul>
+        </div>
+
+        <div class="hl-right">
+          <div class="stat-grid">
+            <article class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-ico" style="background:var(--pill)"><span class="msym" style="color:var(--navy)">folder_open</span></span>
+                <span class="label-sm">Sample Demo</span>
+              </div>
+              <div class="stat-value" style="color:var(--navy)">500+</div>
+              <div class="stat-label">Registered Petitions</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-ico" style="background:var(--amber-bg)"><span class="msym" style="color:var(--amber)">schedule</span></span>
+                <span class="label-sm">Sample Demo</span>
+              </div>
+              <div class="stat-value" style="color:var(--amber)">120+</div>
+              <div class="stat-label">Pending Petitions</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-ico" style="background:var(--green-bg)"><span class="msym" style="color:var(--green-d)">task_alt</span></span>
+                <span class="label-sm">Sample Demo</span>
+              </div>
+              <div class="stat-value" style="color:var(--green-d)">280+</div>
+              <div class="stat-label">Disposed Petitions</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-ico" style="background:var(--red-bg)"><span class="msym" style="color:var(--red)">warning</span></span>
+                <span class="label-sm">Sample Demo</span>
+              </div>
+              <div class="stat-value" style="color:var(--red)">95+</div>
+              <div class="stat-label">Overdue Alerts</div>
+            </article>
+          </div>
+          <p class="stat-note">Note: Figures displayed above are illustrative demo metrics for system demonstration, not verified government statistics.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PETITION REGISTRATION (FORM: name, email, phone only) -->
+    <section class="section section-bordered" aria-labelledby="register-title" id="register">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" id="register-title">Register Every Petition. Keep Every Record Organized.</h2>
+          <p class="sub">A simple digital registration process that allows office staff to record petition details and securely upload supporting documents.</p>
+        </div>
+
+        <div class="form-wrap">
+          <div class="form-card">
+            <div class="form-head">
+              <div class="form-head-title">
+                <span class="msym">assignment</span>
+                <h3>Digital Petition Intake Form</h3>
+              </div>
+              <span class="pill pill-navy">Example ID: PDM/2026/000123</span>
+            </div>
+
+            <form id="petitionForm" class="petition-form" novalidate>
+              <div class="field">
+                <label for="name">Petitioner's Full Name</label>
+                <input id="name" name="name" type="text" placeholder="e.g., Selvamani R." autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="phone">Mobile Number</label>
+                <input id="phone" name="phone" type="tel" placeholder="e.g., 98765 43210" autocomplete="tel" inputmode="tel" required />
+              </div>
+              <div class="field field-full">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="e.g., name@example.com" autocomplete="email" required />
+              </div>
+
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+              <div class="form-foot">
+                <p>Every registered petition receives a unique identification number for easy tracking and future reference.</p>
+                <button type="submit" class="btn btn-green" id="submitBtn">
+                  <span class="msym">how_to_reg</span> Register New Petition
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PETITION TRACKING -->
+    <section class="section section-alt" aria-labelledby="track-title" id="track">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" id="track-title">Know Where Every Petition Stands.</h2>
+          <p class="sub">Track the complete journey of a petition with a clear status timeline, official remarks, and update timestamps.</p>
+        </div>
+
+        <div class="track-search">
+          <form class="search-bar" onsubmit="event.preventDefault();">
+            <div class="search-input">
+              <span class="msym">search</span>
+              <input type="text" aria-label="Petition number" placeholder="PDM/2026/000123" value="PDM/2026/000123" />
+            </div>
+            <button type="submit" class="btn btn-navy">Track Status</button>
+          </form>
+        </div>
+
+        <article class="card track-card">
+          <div class="track-head">
+            <div class="track-head-id">
+              <div class="track-head-id-row">
+                <h4>PDM/2026/000123</h4>
+                <span class="pill pill-amber">Under Enquiry</span>
+              </div>
+              <p>Drinking Water Pipeline Repair — Keelur Village (Assigned to: Tahsildar, West Taluk)</p>
+            </div>
+            <div class="sample-row">
+              <span>Try sample:</span>
+              <button class="sample-btn" type="button">000123</button>
+              <button class="sample-btn alt" type="button">000104</button>
+            </div>
+          </div>
+
+          <ol class="timeline" style="list-style:none;">
+            <li class="tl-item done">
+              <span class="tl-dot done"><span class="msym">check</span></span>
+              <h5>Received</h5>
+              <p>Petition successfully registered.</p>
+              <time>12 Dec 2026, 10:15 AM</time>
+            </li>
+            <li class="tl-item done">
+              <span class="tl-dot done"><span class="msym">check</span></span>
+              <h5>Allocated</h5>
+              <p>Assigned to the responsible official.</p>
+              <time>13 Dec 2026, 02:30 PM</time>
+            </li>
+            <li class="tl-item current">
+              <span class="tl-dot current"><span class="msym">pending</span></span>
+              <h5>Under Enquiry</h5>
+              <p>Petition is being examined.</p>
+              <time>16 Dec 2026, 11:05 AM</time>
+            </li>
+            <li class="tl-item future">
+              <span class="tl-dot"><span class="msym">gavel</span></span>
+              <h5>Action Taken</h5>
+              <p>Necessary action has been recorded.</p>
+              <time>Pending update</time>
+            </li>
+            <li class="tl-item future">
+              <span class="tl-dot"><span class="msym">done_all</span></span>
+              <h5>Disposed</h5>
+              <p>Petition processing is completed.</p>
+              <time>Pending disposal</time>
+            </li>
+          </ol>
+
+          <div class="remark">
+            <span class="msym">campaign</span>
+            <div>
+              <strong>Latest Official Remark</strong>
+              <p>Field inspection scheduled by Revenue Inspector &amp; VAO on 18 Dec 2026; pipeline assessment report awaited.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. FEATURES -->
+    <section class="section section-bordered" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" id="features-title">Everything You Need for Smarter Petition Management.</h2>
+          <p class="sub">A complete set of tools designed to make government petition administration simple, organized, and efficient.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-ico" style="background:var(--pill)"><span class="msym">edit_document</span></div>
+            <div>
+              <h3>Digital Petition Registration</h3>
+              <p>Register petitions with petitioner information, category, subject, village, and document uploads.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-ico" style="background:var(--pill)"><span class="msym">alt_route</span></div>
+            <div>
+              <h3>Smart Petition Allocation</h3>
+              <p>Assign petitions to Tahsildars, RIs, VAOs, and other responsible officials. Reallocate petitions with recorded reasons.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-ico" style="background:var(--pill)"><span class="msym">update</span></div>
+            <div>
+              <h3>Real-Time Status Updates</h3>
+              <p>Update petition progress with official remarks and timestamps.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-ico" style="background:var(--pill)"><span class="msym">folder_managed</span></div>
+            <div>
+              <h3>Document Management</h3>
+              <p>Upload, view, and access scanned petition documents in one secure location.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-ico" style="background:var(--red-bg)"><span class="msym" style="color:var(--red)">notification_important</span></div>
+            <div>
+              <h3>Overdue Petition Alerts</h3>
+              <p>Identify petitions that exceed their category-specific processing time limits.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-ico" style="background:var(--pill)"><span class="msym">manage_search</span></div>
+            <div>
+              <h3>Advanced Search &amp; Filters</h3>
+              <p>Find petitions using petition number, petitioner name, village, subject, official, category, status, or date.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-ico" style="background:var(--pill)"><span class="msym">monitoring</span></div>
+            <div>
+              <h3>Administrative Dashboard</h3>
+              <p>Monitor petition statistics, official-wise workloads, pending cases, and disposal progress.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-ico" style="background:var(--green-bg)"><span class="msym" style="color:var(--green-d)">smartphone</span></div>
+            <div>
+              <h3>Mobile-Friendly Access</h3>
+              <p>Allow authorized officials to update petition statuses easily using mobile browsers.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ADMIN DASHBOARD -->
+    <section class="section section-alt" id="dashboard" aria-labelledby="dash-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" id="dash-title">Complete Control. Clear Administrative Insights.</h2>
+          <p class="sub">Monitor petitions, official performance, overdue cases and disposal progress through one centralized dashboard.</p>
+        </div>
+
+        <div class="dash-frame">
+          <aside class="dash-side">
+            <div>
+              <div class="dash-brand"><span class="msym">shield_person</span> Sub-Collector Desk</div>
+              <nav class="dash-nav" style="margin-top:24px;" aria-label="Dashboard navigation">
+                <a href="#dashboard" class="active"><span class="msym">space_dashboard</span> Overview</a>
+                <a href="#dashboard"><span class="msym">list_alt</span> All Petitions</a>
+                <a href="#dashboard"><span class="msym">group</span> Official Allocation</a>
+                <a href="#dashboard"><span class="msym">warning</span> Overdue Alerts (95+)</a>
+                <a href="#dashboard"><span class="msym">bar_chart</span> Category Reports</a>
+              </nav>
+            </div>
+            <div class="dash-side-foot">Illustrative Dashboard Preview</div>
+          </aside>
+
+          <div class="dash-main">
+            <div class="dash-topbar">
+              <h4>Division Petition Overview</h4>
+              <span class="pill pill-red"><span class="msym" style="font-size:14px">notification_important</span> 95+ Overdue Alerts</span>
+            </div>
+
+            <div class="dash-body">
+              <div class="dash-stats">
+                <div class="dash-stat"><span class="label-sm">Total</span><span class="num" style="color:var(--navy)">540</span></div>
+                <div class="dash-stat"><span class="label-sm">Received</span><span class="num" style="color:var(--navy)">42</span></div>
+                <div class="dash-stat"><span class="label-sm">Allocated</span><span class="num" style="color:var(--blue)">68</span></div>
+                <div class="dash-stat"><span class="label-sm">Under Enquiry</span><span class="num" style="color:var(--amber)">84</span></div>
+                <div class="dash-stat"><span class="label-sm">Action Taken</span><span class="num" style="color:var(--navy)">58</span></div>
+                <div class="dash-stat"><span class="label-sm">Disposed</span><span class="num" style="color:var(--green-d)">288</span></div>
+                <div class="dash-stat alert"><span class="label-sm" style="color:var(--red)">Overdue</span><span class="num" style="color:var(--red)">96</span></div>
+              </div>
+
+              <div class="charts-row">
+                <div class="chart-card">
+                  <h5>Official-wise Petition Distribution</h5>
+                  <div class="bar-list">
+                    <div class="bar-row"><div class="bar-meta"><span>Tahsildar (Taluk Offices)</span><b>185</b></div><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div></div>
+                    <div class="bar-row"><div class="bar-meta"><span>Revenue Inspectors (RI)</span><b>142</b></div><div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--blue)"></div></div></div>
+                    <div class="bar-row"><div class="bar-meta"><span>Village Admin Officers (VAO)</span><b>128</b></div><div class="bar-track"><div class="bar-fill" style="width:54%;background:var(--green)"></div></div></div>
+                    <div class="bar-row"><div class="bar-meta"><span>Block Development Officers</span><b>85</b></div><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--muted)"></div></div></div>
+                  </div>
+                </div>
+                <div class="chart-card">
+                  <h5>Category-wise Statistics</h5>
+                  <div class="bar-list">
+                    <div class="bar-row"><div class="bar-meta"><span>Drinking Water &amp; Sanitation</span><b>120</b></div><div class="bar-track"><div class="bar-fill" style="width:36%"></div></div></div>
+                    <div class="bar-row"><div class="bar-meta"><span>Land &amp; Patta Sub-Division</span><b>92</b></div><div class="bar-track"><div class="bar-fill" style="width:28%;background:var(--blue)"></div></div></div>
+                    <div class="bar-row"><div class="bar-meta"><span>Streetlight Maintenance</span><b>72</b></div><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--green)"></div></div></div>
+                    <div class="bar-row"><div class="bar-meta"><span>Road Repair</span><b>46</b></div><div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--muted)"></div></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="oldest-card">
+                <h5>Oldest Pending Petition List</h5>
+                <div class="table-wrap">
+                  <table class="petition-table">
+                    <thead>
+                      <tr><th>Petition No.</th><th>Subject &amp; Village</th><th>Assigned To</th><th>Pending Days</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="id">PDM/2026/000119</td>
+                        <td>Patta Sub-Division<small>Alathur</small></td>
+                        <td>Tahsildar, East Taluk</td>
+                        <td>18 days</td>
+                        <td><span class="pill pill-blue">Allocated</span></td>
+                      </tr>
+                      <tr>
+                        <td class="id">PDM/2026/000123</td>
+                        <td>Drinking Water Pipeline<small>Keelur</small></td>
+                        <td>Tahsildar, West Taluk</td>
+                        <td>14 days</td>
+                        <td><span class="pill pill-amber">Under Enquiry</span></td>
+                      </tr>
+                      <tr>
+                        <td class="id">PDM/2026/000104</td>
+                        <td>Streetlight Maintenance<small>Melur</small></td>
+                        <td>BDO, Melur Block</td>
+                        <td>9 days</td>
+                        <td><span class="pill pill-green">Disposed</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HOW IT WORKS -->
+    <section class="section section-bordered" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" id="how-title">From Submission to Disposal – A Simple Digital Journey.</h2>
+          <p class="sub">A clear workflow that keeps every petition moving forward.</p>
+        </div>
+
+        <ol class="steps" style="list-style:none;">
+          <li class="step">
+            <div class="step-top"><span class="step-no">Step 01</span><span class="msym">edit_note</span></div>
+            <h3>Register</h3>
+            <p>Office staff register the petition and upload the scanned document.</p>
+          </li>
+          <li class="step">
+            <div class="step-top"><span class="step-no">Step 02</span><span class="msym">alt_route</span></div>
+            <h3>Allocate</h3>
+            <p>The Sub-Collector or authorized office staff assigns the petition to the appropriate official.</p>
+          </li>
+          <li class="step">
+            <div class="step-top"><span class="step-no">Step 03</span><span class="msym">fact_check</span></div>
+            <h3>Review</h3>
+            <p>The assigned official examines the petition and records progress with remarks.</p>
+          </li>
+          <li class="step">
+            <div class="step-top"><span class="step-no">Step 04</span><span class="msym">monitoring</span></div>
+            <h3>Monitor</h3>
+            <p>The administration monitors status, pending days, and overdue petitions.</p>
+          </li>
+          <li class="step">
+            <div class="step-top"><span class="step-no">Step 05</span><span class="msym">verified</span></div>
+            <h3>Dispose</h3>
+            <p>Once the necessary action is completed, the petition is marked as disposed.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8. USER ROLES -->
+    <section class="section section-alt" aria-labelledby="roles-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" id="roles-title">One Platform. Different Responsibilities. Better Coordination.</h2>
+        </div>
+
+        <div class="roles">
+          <article class="role">
+            <div class="role-head">
+              <div class="role-ico" style="background:var(--navy)"><span class="msym" style="color:var(--white)">admin_panel_settings</span></div>
+              <h3>Sub-Collector –<br />Administrator</h3>
+            </div>
+            <ul>
+              <li>View all registered petitions.</li>
+              <li>Allocate and reallocate petitions.</li>
+              <li>Monitor official performance.</li>
+              <li>Access complete administrative reports.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <div class="role-head">
+              <div class="role-ico" style="background:var(--pill)"><span class="msym">badge</span></div>
+              <h3>Office Staff</h3>
+            </div>
+            <ul>
+              <li>Register new petitions.</li>
+              <li>Upload petition documents.</li>
+              <li>Allocate petitions.</li>
+              <li>Search and manage records.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <div class="role-head">
+              <div class="role-ico" style="background:var(--green-bg)"><span class="msym" style="color:var(--green-d)">account_balance</span></div>
+              <h3>Government Officials</h3>
+            </div>
+            <ul>
+              <li>View assigned petitions only.</li>
+              <li>Review petition details.</li>
+              <li>Update petition status.</li>
+              <li>Add remarks and action details.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <div class="role-head">
+              <div class="role-ico" style="background:var(--pill)"><span class="msym">person</span></div>
+              <h3>Petitioners</h3>
+            </div>
+            <ul>
+              <li>Receive SMS status notifications.</li>
+              <li>Track petition progress using a unique petition number, when public tracking is enabled.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. AUDIT / TRANSPARENCY -->
+    <section class="section section-bordered" aria-labelledby="audit-title">
+      <div class="container audit-grid">
+        <div class="audit-copy">
+          <div>
+            <h2 id="audit-title">Every Update Has a Record.<br />Every Action Has Accountability.</h2>
+            <p>Maintain a complete digital history of petition allocation, reallocation, status changes, remarks, and timestamps.</p>
+          </div>
+          <div class="audit-list">
+            <div><span class="msym">description</span> Petition registration details.</div>
+            <div><span class="msym">group</span> Assigned official and allocation history.</div>
+            <div><span class="msym">sync_alt</span> Previous and current status.</div>
+            <div><span class="msym">chat</span> Remarks entered by officials.</div>
+            <div><span class="msym">schedule</span> Date and time of every update.</div>
+            <div><span class="msym">person_check</span> User activity and administrative changes.</div>
+          </div>
+          <div>
+            <p class="audit-cta">Nothing gets lost in paperwork. Every important action remains traceable.</p>
+            <a href="#dashboard" class="btn btn-navy" style="margin-top:16px;">Explore the System</a>
+          </div>
+        </div>
+
+        <div class="audit-card">
+          <div class="audit-card-head">
+            <h4>Audit Trail — PDM/2026/000123</h4>
+            <span class="label-sm">Immutable Log</span>
+          </div>
+          <div class="audit-entry">
+            <div class="audit-entry-top"><b>Status Changed: Allocated → Under Enquiry</b><span>16 Dec, 11:05 AM</span></div>
+            <p>By Tahsildar (West Taluk) — "Site verification assigned to RI &amp; VAO."</p>
+          </div>
+          <div class="audit-entry">
+            <div class="audit-entry-top"><b>Reallocated: BDO → Tahsildar (West Taluk)</b><span>13 Dec, 02:30 PM</span></div>
+            <p>By Sub-Collector — Reason: "Requires revenue jurisdiction verification."</p>
+          </div>
+          <div class="audit-entry">
+            <div class="audit-entry-top"><b>Petition Registered &amp; Document Uploaded</b><span>12 Dec, 10:15 AM</span></div>
+            <p>By Office Staff (ID: STF-04) — Scanned PDF attached (1.4 MB).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. BENEFITS -->
+    <section class="section section-alt" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" id="benefits-title">A Better Way to Serve the Public.</h2>
+          <p class="sub">Less paperwork. Better coordination. More accountable administration.</p>
+        </div>
+
+        <div class="benefit-grid">
+          <div class="benefit"><span class="msym">savings</span><p>Reduce manual paperwork and administrative effort.</p></div>
+          <div class="benefit"><span class="msym">manage_search</span><p>Improve access to petition records.</p></div>
+          <div class="benefit"><span class="msym">pending_actions</span><p>Make pending petitions easier to identify.</p></div>
+          <div class="benefit"><span class="msym">groups</span><p>Improve coordination between government officials.</p></div>
+          <div class="benefit"><span class="msym">notifications_active</span><p>Support timely action through overdue alerts.</p></div>
+          <div class="benefit"><span class="msym">visibility</span><p>Provide greater visibility into petition progress.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ -->
+    <section class="section section-bordered" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 class="h2" id="faq-title" style="margin-bottom:32px;">Frequently Asked Questions</h2>
+        <div class="faq">
+          <details open>
+            <summary>What is the Petition Upload &amp; Status Tracking System? <span class="msym">expand_more</span></summary>
+            <div class="answer">It is a centralized digital platform for registering, allocating, managing, and tracking public petitions.</div>
+          </details>
+          <details>
+            <summary>Who can use this platform? <span class="msym">expand_more</span></summary>
+            <div class="answer">Sub-Collectors and administrators, office staff, government officials, and petitioners who use public tracking.</div>
+          </details>
+          <details>
+            <summary>How is a petition registered? <span class="msym">expand_more</span></summary>
+            <div class="answer">Office staff enter the petitioner's details, select the category, and upload the scanned document. A unique petition number is generated.</div>
+          </details>
+          <details>
+            <summary>Can a petition be reassigned to another official? <span class="msym">expand_more</span></summary>
+            <div class="answer">Yes. Sub-Collectors can reallocate a petition, and the reason is recorded in the audit trail.</div>
+          </details>
+          <details>
+            <summary>How can officials update petition status? <span class="msym">expand_more</span></summary>
+            <div class="answer">Assigned officials can update the status, add remarks, and record action details from a desktop or mobile browser.</div>
+          </details>
+          <details>
+            <summary>How are overdue petitions identified? <span class="msym">expand_more</span></summary>
+            <div class="answer">The system compares each petition's pending time with its category-specific processing limit and raises an alert when the limit is exceeded.</div>
+          </details>
+          <details>
+            <summary>Can petitioners track their applications? <span class="msym">expand_more</span></summary>
+            <div class="answer">Yes, using the unique petition number, when public tracking is enabled.</div>
+          </details>
+          <details>
+            <summary>Is the system secure? <span class="msym">expand_more</span></summary>
+            <div class="answer">Documents are stored in one secure location, and every action is kept in a traceable history.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FINAL CTA -->
+    <section class="cta" id="contact" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">Let's Make Petition Management Smarter.</h2>
+        <p class="lead">Bring petition registration, document management, official allocation, and status tracking together in one simple digital platform.</p>
+        <div class="cta-btns">
+          <a href="#dashboard" class="btn btn-green">Access Dashboard</a>
+          <a href="#track" class="btn btn-white">Track a Petition</a>
+        </div>
+        <p class="small">A smarter digital approach to transparent and accountable public administration.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand">
+            <span class="brand-mark"><span class="msym">task_alt</span></span>
+            <span class="brand-text"><strong>PetitionFlow</strong></span>
+          </a>
+          <p>Simplifying petition management. Strengthening public administration.</p>
+          <p>Have questions or need assistance? Contact the administration support team.</p>
+        </div>
+        <div class="footer-col">
+          <h6>Quick Links</h6>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#track">Track Petition</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col single">
+          <h6>System Links</h6>
+          <ul>
+            <li><a href="#dashboard">Admin Login</a></li>
+            <li><a href="#dashboard">Office Staff Login</a></li>
+            <li><a href="#dashboard">Official Login</a></li>
+            <li><a href="#track">Public Petition Tracking</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PetitionFlow. All rights reserved.</span>
+        <span>Demo system for illustration purposes.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Deployed Google Apps Script Web App URL
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyuLdyu9p4NUBllvWfDeni8gnKkqNXEzQjmEnf0rURspYsRpNMhdmQffmnZqRf1vHaYQ/exec";
+
+      const form = document.getElementById("petitionForm");
+      const statusEl = document.getElementById("formStatus");
+      const submitBtn = document.getElementById("submitBtn");
+      const nameEl = document.getElementById("name");
+      const emailEl = document.getElementById("email");
+      const phoneEl = document.getElementById("phone");
+
+      function setStatus(message, type) {
+        statusEl.textContent = message;
+        statusEl.className = "form-status " + (type || "");
+      }
+
+      function showSuccess() {
+        setStatus("Petition registered successfully. Thank you!", "ok");
+        form.reset();
+        submitBtn.disabled = false;
+      }
+
+      function showError() {
+        setStatus("Something went wrong. Please try again.", "err");
+        submitBtn.disabled = false;
+      }
+
+      [nameEl, emailEl, phoneEl].forEach(function (el) {
+        el.addEventListener("input", function () { el.classList.remove("invalid"); });
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = nameEl.value.trim();
+        const email = emailEl.value.trim();
+        const phone = phoneEl.value.trim();
+
+        [nameEl, emailEl, phoneEl].forEach(function (el) { el.classList.remove("invalid"); });
+
+        if (!name || !email || !phone) {
+          if (!name) nameEl.classList.add("invalid");
+          if (!email) emailEl.classList.add("invalid");
+          if (!phone) phoneEl.classList.add("invalid");
+          setStatus("Please fill in name, email and mobile number.", "err");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        setStatus("Submitting…", "");
+
+        const url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+        fetch(url, { method: "GET", mode: "no-cors" })
+          .then(() => showSuccess())
+          .catch(() => showError());
+      });
+    })();
+  </script>
+</body>
+</html>
